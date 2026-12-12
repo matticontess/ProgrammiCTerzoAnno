@@ -1,4 +1,23 @@
 /*
+ * I commenti presenti in questo documento sono sviluppati dall'IA.
+ * @author Mattia Contessa
+ * @organization IIS "Marco Polo" - Colico (LC)
+ *
+ * SCOPO DEL PROGRAMMA
+ * Il programma gestisce un archivio di film memorizzato in un vettore.
+ * Per ogni film registra identificativo, titolo, regista, genere, anno,
+ * durata, rating e presenza dei sottotitoli. Il menu consente di inserire
+ * nuovi film, visualizzare l'intero archivio, cercare film in base a diversi
+ * campi e mostrare quelli con rating minimo o massimo.
+ *
+ * I film sono salvati in un array di strutture: ogni elemento raggruppa i
+ * dati relativi a un singolo film e l'indice dell'array permette di accedervi.
+ * La variabile cont indica quanti elementi sono stati effettivamente inseriti,
+ * così le operazioni lavorano solo sui dati validi e non sull'intero array.
+ * L'archivio è mantenuto in memoria durante l'esecuzione e non viene salvato
+ * su file; al termine del programma i dati inseriti vengono quindi persi.
+ */
+/*
 Si desidera caricare da input i dati di 3 film (usare un vettore)
 di cui occorre registrare le seguenti informazioni:
 - id
@@ -31,6 +50,7 @@ Proporre un menu che permetta:
 static void svuotaInput(void)
 {
     int c;
+    /* Consuma i caratteri rimasti nella riga corrente, fino a Invio o EOF. */
     while ((c = getchar()) != '\n' && c != EOF)
         ;
 }
@@ -40,6 +60,8 @@ static void svuotaInput(void)
 
 int main(void)
 {
+        /* Struttura che definisce i campi memorizzati per ciascun film.
+             L'array f contiene al massimo MAX strutture di questo tipo. */
     struct recFilm{     // dichiarazione tipo struct
       unsigned id :3;
       char titolo[30];
@@ -50,12 +72,14 @@ int main(void)
       unsigned rating;
       unsigned sott;
     } f[MAX];
-    int cont=0; //contatore film inseriti
+    int cont=0; // Numero di film validi attualmente presenti in f.
     int n,i; //n per chiedere id dei film e i contatore per for
     char strinp[80];
     int max,min;
     while(1)
     {
+        /* Il menu principale viene riproposto dopo ogni operazione, finché
+           l'utente non sceglie l'uscita. */
         fflush(stdin);
         system("cls");
         printf("******MENU DI SCELTA******");
@@ -77,6 +101,8 @@ int main(void)
         switch (scelta)
         {
         case '1':
+            /* Inserisce i film nelle prime posizioni libere dell'array.
+               Dopo il primo inserimento, l'utente può interrompere o continuare. */
             for(i=0;i<MAX;i++)
             {
                 if(i!=0)
@@ -139,6 +165,8 @@ int main(void)
             }
         break;
         case '2':
+            /* Scorre soltanto le cont posizioni compilate e stampa tutti i
+               campi di ciascun film registrato. */
             system("cls");
             printf("******LISTA COMPLETA FILM******\n\n");
             if(cont==0)
@@ -169,6 +197,8 @@ int main(void)
             }
         break;
         case '3':
+            /* La ricerca non ha senso se l'archivio è vuoto. In caso contrario
+               viene chiesto il campo da usare come criterio di confronto. */
             if(cont==0)
             {
                 printf("\nLista film vuota, impossibile effettuare la ricerca.\n\n\n");
@@ -196,6 +226,8 @@ int main(void)
                 switch(scelta)
                 {
                 case '1':
+                    /* L'ID coincide con la posizione del film più uno; dopo
+                       averlo validato, si accede direttamente all'elemento. */
                     system("cls");
                     printf("******RICERCA FILM PER ID******\n\n");
                     printf("Digitare l'ID del film:  ");
@@ -221,6 +253,8 @@ int main(void)
                     system("pause");
                 break;
                 case '2':
+                    /* Confronto esatto tra il testo inserito e il titolo
+                       memorizzato in ogni elemento dell'archivio. */
                     system("cls");
                     printf("******RICERCA FILM PER TITOLO******\n\n");
                     printf("Digitare il titolo del film:  ");
@@ -243,6 +277,7 @@ int main(void)
                     system("pause");
                 break;
                 case '3':
+                    /* Cerca una corrispondenza esatta del nome del regista. */
                     system("cls");
                     printf("******RICERCA FILM PER REGISTA******\n\n");
                     printf("Digitare il cognome e nome del regista:  ");
@@ -267,6 +302,7 @@ int main(void)
                     system("pause");
                 break;
                 case '4':
+                    /* Cerca una corrispondenza esatta del genere indicato. */
                     system("cls");
                     printf("******RICERCA FILM PER GENERE******\n\n");
                     printf("Inserire il genere che si vuole cercare:  ");
@@ -291,6 +327,7 @@ int main(void)
                     system("pause");
                 break;
                 case '5':
+                    /* Confronta l'anno richiesto con l'anno di ogni film. */
                     system("cls");
                     printf("******RICERCA FILM PER ANNO******\n\n");
                     printf("Inserire l'anno di produzione del film:  ");
@@ -320,6 +357,7 @@ int main(void)
                     system("pause");
                 break;
                 case '6':
+                    /* Cerca tutti i film che hanno la durata richiesta. */
                     system("cls");
                     printf("******RICERCA FILM PER DURATA******\n\n");
                     printf("Inserire la durata del film:  ");
@@ -349,6 +387,7 @@ int main(void)
                     system("pause");
                 break;
                 case '7':
+                    /* Cerca tutti i film con il rating scelto dall'utente. */
                     system("cls");
                     printf("******RICERCA FILM PER RATING******\n\n");
                     printf("Inserire il rating del film:  ");
@@ -381,6 +420,8 @@ int main(void)
             }
         break;
         case '4':
+            /* Prima di calcolare un estremo si controlla che esistano dati.
+               Il menu successivo determina se cercare il rating minimo o massimo. */
             system("cls");
             printf("******MENU DI SCELTA******\n");
             printf("1 - VISUALIZZAZIONE FILM CON RATING MINIMO\n");
